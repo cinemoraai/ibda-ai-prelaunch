@@ -96,6 +96,7 @@ footer strong{color:var(--ink)}footer a.m{color:var(--v)}
 .soc{display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap}
 .soc a{color:var(--ink);text-decoration:none;min-height:46px;padding:0 20px;border-radius:99px;background:#fff;display:inline-flex;align-items:center;font-weight:900;font-size:.86rem;transition:transform .15s}
 .soc a:hover{transform:translateY(-3px);color:var(--v)}
+.legal{font-size:.78rem;color:var(--mut);font-weight:700;margin-top:14px;text-align:center}.legal a{color:var(--v)}
 .fine{font-size:.78rem;margin-top:18px;opacity:.85}
 @keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 @keyframes pulse{50%{opacity:.35}}
@@ -165,6 +166,7 @@ footer strong{color:var(--ink)}footer a.m{color:var(--v)}
           <p style="margin-top:6px">Your early access spot is reserved.</p>
         </div>
 
+        <p class="legal">By joining, you agree to our <a href="privacy.html">Privacy Notice</a>.</p>
         <div class="demo" id="demo"><strong>Demo mode.</strong> Firebase keys are placeholders, so nothing is saved.</div>
       </div>
     </section>
@@ -212,6 +214,7 @@ footer strong{color:var(--ink)}footer a.m{color:var(--v)}
           <input class="fi dent" type="text" id="fn" maxlength="60" placeholder="Your name (optional)" aria-label="Your name (optional)" autocomplete="name">
           <textarea class="dent" id="fm" maxlength="500" placeholder="Write your thoughts here…" aria-label="Your message"></textarea>
           <div class="cnt"><span id="fc">0</span>/500</div>
+          <p class="legal" style="margin-top:0">By sending, you agree to our <a href="privacy.html">Privacy Notice</a>.</p>
           <button class="btn primary clayS" id="fs" type="submit">Send Feedback</button>
         </form>
         <div class="msg" id="m3" role="status" aria-live="polite"></div>
@@ -227,7 +230,8 @@ footer strong{color:var(--ink)}footer a.m{color:var(--v)}
   <footer>
     <strong>IBDA AI</strong> — Imagine. Direct. Create.
     <div>Coming Soon • Early Beta Access</div>
-    <div style="margin-top:10px">Questions or partnerships: <a class="m" href="mailto:ibda.ai@gmail.com">ibda.ai@gmail.com</a></div>
+    <div style="margin-top:10px"><a class="m" href="privacy.html">Privacy Notice</a></div>
+    <div style="margin-top:6px">Questions or partnerships: <a class="m" href="mailto:ibda.ai@gmail.com">ibda.ai@gmail.com</a></div>
     <div class="soc">
       <a class="clayS" href="https://www.facebook.com/share/1Kvio16xRL/" target="_blank" rel="noopener noreferrer" aria-label="IBDA AI on Facebook">Facebook</a>
       <a class="clayS" href="https://www.instagram.com/ibda_ai" target="_blank" rel="noopener noreferrer" aria-label="IBDA AI on Instagram">Instagram</a>
@@ -246,6 +250,7 @@ const firebaseConfig = {
   projectId: "cinemora-ai-14d81",
   appId: "1:1032996592948:web:b3d43cc3e6f6b8d60a5961"
 };
+const APPCHECK_SITE_KEY = "YOUR_RECAPTCHA_V3_SITE_KEY"; // reCAPTCHA v3 Site key (public). Leave the placeholder to skip App Check.
 const V = "10.12.2", SRC = "prelaunch_page";
 const DEMO = Object.values(firebaseConfig).some(v => String(v).includes("YOUR_"));
 const $ = id => document.getElementById(id);
@@ -263,6 +268,11 @@ async function load() {
     import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`)
   ]);
   const a = app.initializeApp(firebaseConfig);
+  if (!APPCHECK_SITE_KEY.includes("YOUR_")) {
+    const ac = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app-check.js`);
+    if (location.hostname === "localhost") self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+    ac.initializeAppCheck(a, { provider: new ac.ReCaptchaV3Provider(APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
+  }
   fb = { db: db.getDatabase(a), auth: auth.getAuth(a), ...db, ...auth };
   return fb;
 }
