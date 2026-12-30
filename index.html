@@ -250,7 +250,8 @@ const firebaseConfig = {
   projectId: "cinemora-ai-14d81",
   appId: "1:1032996592948:web:b3d43cc3e6f6b8d60a5961"
 };
-const APPCHECK_SITE_KEY = "YOUR_RECAPTCHA_V3_SITE_KEY"; // reCAPTCHA v3 Site key (public). Leave the placeholder to skip App Check.
+const APPCHECK_SITE_KEY = "YOUR_RECAPTCHA_SITE_KEY"; // leave the placeholder to keep App Check off
+const APPCHECK_PROVIDER = "enterprise";            // "enterprise" (Fraud Defense) or "v3" // reCAPTCHA v3 Site key (public). Leave the placeholder to skip App Check.
 const V = "10.12.2", SRC = "prelaunch_page";
 const DEMO = Object.values(firebaseConfig).some(v => String(v).includes("YOUR_"));
 const $ = id => document.getElementById(id);
@@ -271,7 +272,7 @@ async function load() {
   if (!APPCHECK_SITE_KEY.includes("YOUR_")) {
     const ac = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app-check.js`);
     if (location.hostname === "localhost") self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
-    ac.initializeAppCheck(a, { provider: new ac.ReCaptchaV3Provider(APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
+    ac.initializeAppCheck(a, { provider: APPCHECK_PROVIDER === "v3" ? new ac.ReCaptchaV3Provider(APPCHECK_SITE_KEY) : new ac.ReCaptchaEnterpriseProvider(APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
   }
   fb = { db: db.getDatabase(a), auth: auth.getAuth(a), ...db, ...auth };
   return fb;
