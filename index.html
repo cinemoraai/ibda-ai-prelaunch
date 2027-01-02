@@ -22,7 +22,11 @@
 <meta name="twitter:description" content="An AI cinema studio in development. Join the early access list.">
 <meta name="twitter:image" content="https://ibda-ai-prelaunch.vercel.app/og-image.png">
 <meta name="theme-color" content="#ECE7FB">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='11' fill='%237C3AED'/%3E%3Crect x='13' y='11' width='6' height='14' rx='3' fill='white'/%3E%3Ccircle cx='16' cy='7' r='3' fill='white'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <style>
 :root{--bg:#ECE7FB;--ink:#2A1B4D;--mut:#5E4F8A;--acc:#7C3AED;--acc2:#6D28D9;--line:rgba(42,27,77,.10);--sh:rgba(88,56,170,.26);--ok:#10B981;--err:#E11D48}
 *{box-sizing:border-box;margin:0}
@@ -105,6 +109,15 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:40px 0 36px;colo
 .links a{color:var(--ink);text-decoration:none;min-height:42px;padding:0 18px;border-radius:99px;background:#fff;display:inline-flex;align-items:center;font-weight:800;font-size:.84rem;transition:transform .15s}
 .links a:hover{transform:translateY(-2px);color:var(--acc)}
 .fine{font-size:.78rem;margin-top:26px;max-width:46em}
+details.q{background:linear-gradient(150deg,#FFFFFF,#F2EEFF);border-radius:24px;padding:0 22px}
+details.q+details.q{margin-top:14px}
+details.q summary{list-style:none;cursor:pointer;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:800;padding:14px 0}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--acc);font-size:1.2rem;font-weight:800;box-shadow:3px 4px 9px var(--sh),inset -2px -3px 6px rgba(70,40,150,.10),inset 2px 2px 6px rgba(255,255,255,.95);transition:transform .2s}
+details.q[open] summary::after{content:"\2212"}
+details.q p{color:var(--mut);font-weight:600;padding:0 0 20px;max-width:40em}
+details.q a{color:var(--acc);font-weight:800}
+.faq{margin-top:28px}
 @keyframes in{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 @media(min-width:760px){
 .join{flex-direction:row}.join .btn{flex:none}
@@ -203,6 +216,19 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:40px 0 36px;colo
       </div>
     </section>
 
+    <section class="blk" id="faq" aria-labelledby="faqh">
+      <h2 class="t" id="faqh">Frequently asked questions</h2>
+      <div class="faq">
+        <details class="q clayS"><summary>What is IBDA AI?</summary><p>IBDA AI is an AI cinema studio that we are still building. Our goal is to help you turn one story into a connected film, with a voice and audio studio, a cinematic workspace called CineLab, and Roast Tutor, a comedy-inspired way to learn and practise speaking.</p></details>
+        <details class="q clayS"><summary>When does it launch?</summary><p>We don't have a launch date yet. Join the waitlist and we'll email you on launch day.</p></details>
+        <details class="q clayS"><summary>How much will it cost?</summary><p>Pricing isn't final. The plan is pay-per-use credits with no monthly lock-in. We will share the details at launch.</p></details>
+        <details class="q clayS"><summary>What are CINO credits?</summary><p>CINO is the credit system we are designing, so you pay only for what you create instead of a monthly subscription.</p></details>
+        <details class="q clayS"><summary>What will I be able to make?</summary><p>Our goal is films of 10 to 30 minutes with consistent characters and worlds. IBDA AI is still in development, so we will tell you exactly what is available when we launch.</p></details>
+        <details class="q clayS"><summary>What happens to my email address?</summary><p>We use it to tell you about the launch. You can ask us to delete it at any time by writing to <a href="mailto:ibda.ai@gmail.com">ibda.ai@gmail.com</a>. Read the full <a href="privacy.html">Privacy Notice</a>.</p></details>
+        <details class="q clayS"><summary>What does "Reserve Early Access" mean?</summary><p>Signing in with Google adds you to our early-access list. We will announce how early access works as we get closer to launch.</p></details>
+      </div>
+    </section>
+
     <section class="blk" id="feedback" aria-labelledby="fbh">
       <div class="two">
         <div>
@@ -244,6 +270,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:40px 0 36px;colo
         <a class="clayS" href="https://www.instagram.com/ibda_ai" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a class="clayS" href="https://www.youtube.com/@ibda_ai" target="_blank" rel="noopener noreferrer">YouTube</a>
         <a class="clayS" href="https://www.tiktok.com/@ibda1ai" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a class="clayS" href="#faq">FAQ</a>
         <a class="clayS" href="privacy.html">Privacy</a>
       </div>
     </div>
